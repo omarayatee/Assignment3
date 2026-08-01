@@ -1,0 +1,45 @@
+Assignment3
+
+Part1: Node Internals
+
+1-What is the Node.js Event Loop?
+JavaScript has a runtime model based on an event loop, which is responsible for executing the code,
+collecting and processing events, and executing queued sub-tasks.
+this model is quite different from models in other languages like C and Java.
+
+
+2-What is Libuv and What Role Does It Play in Node.js?
+Libuv is a library used by Node.js to handle asynchronous, non-blocking I/O operations.
+It powers the Event Loop and manages background tasks like file system access and networking,
+allowing Node.js to handle many operations efficiently using a single thread.
+
+
+
+3-How Does Node.js Handle Asynchronous Operations Under the Hood?
+Node.js handles asynchronous operations by delegating I/O tasks to Libuv or the operating system.
+The Event Loop continues running other code, and when the operation finishes,the callback is queued
+and executed when the call stack is available. This enables non-blocking, asynchronous execution.
+
+
+4-What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+The Call Stack is responsible for executing JavaScript functions in a Last In, First Out (LIFO) order.
+The Event Queue stores callbacks from completed asynchronous operations.
+The Event Loop continuously checks whether the Call Stack is empty.
+When it is empty, the Event Loop moves the next callback from the Event Queue to the Call Stack for execution. Together,
+they allow Node.js to handle asynchronous, non-blocking operations efficiently.
+
+
+
+
+5-What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+The Node.js Thread Pool is a set of worker threads managed by Libuv to execute blocking tasks asynchronously.
+The default size is 4 threads, and it can be changed by setting the environment variable before the application starts.
+
+
+
+
+6-How Does Node.js Handle Blocking and Non-Blocking Code Execution?
+Node.js executes blocking code synchronously, where each operation must finish before the next begins.
+Non-blocking code is executed asynchronously by delegating I/O tasks to Libuv or the operating system,
+allowing the Event Loop to continue processing other tasks. When the operation finishes, its callback is executed,
+making Node.js efficient and scalable.
